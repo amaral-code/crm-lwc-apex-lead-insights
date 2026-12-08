@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # o componente sem org: Jest com o adaptador do Apex simulado
+  lwc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run test:coverage
+
+  # converter para o formato do Metadata API é o mesmo passo do deploy: arquivo mal formado
+  # ou peça do manifesto sem arquivo quebra aqui, ainda sem org
+  metadados:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: npm install --global @salesforce/cli
+      - run: sf project convert source --manifest manifest/package.xml --output-dir mdapi

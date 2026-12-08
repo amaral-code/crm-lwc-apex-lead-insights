@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Cortes inteiros do score que definem a prioridade (Rating) do lead. Vêm do treino do projeto 14; trocar aqui não exige deploy de Apex.</description>
+    <label>Corte de score</label>
+    <pluralLabel>Cortes de score</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

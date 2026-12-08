@@ -69,3 +69,11 @@ Na oportunidade o componente procura o lead que a originou (`Lead.ConvertedOppor
 1. Cobertura Apex de pelo menos 85% nas classes e no trigger, medida na org.
 2. Lote de 200 leads no trigger e no serviço sem estourar limite, com 1 consulta no serviço.
 3. Na org, a `Rating` dos 697 leads com score bate com os cortes 32/17.
+
+## Desvios, depois de rodar
+
+1. **Critérios cumpridos.** 99% de cobertura (102 de 103 linhas; falta só o erro de Custom Metadata ausente), lote de 200 com 1 consulta, e 697 de 697 leads com a prioridade dos cortes na org (689 iguais à faixa, como medido em D1).
+2. **Permissão de campo também no DML.** A org recusa gravar campo sem permissão até no Apex de teste. Os testes passaram a gravar o score com `NovaTech_Score_Carga` (projeto 14) e `NovaTech_Vendas` (projeto 02), como a carga real.
+3. **O conjunto de permissões cresceu de 4 para 7 campos.** O serviço também lê `Pediu_Demonstracao__c`, `Participou_de_Webinar__c` e `Rating`; com `WITH USER_MODE`, faltar um deles derruba a consulta inteira.
+4. **`WITH USER_MODE` no `for` direto sobre a consulta perdeu o bind** (`Variable does not exist: tmpVar1`). A consulta vai para uma lista antes do laço.
+5. **Demo e webinar vazios na org.** 0 de 6.347 leads com os dois campos marcados; a carga do projeto 03 saiu com as colunas vazias. A regra D3 de demo está pronta e testada, mas não dispara na org até a correção lá.

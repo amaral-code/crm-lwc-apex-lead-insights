@@ -84,13 +84,16 @@ public with sharing class LeadScoreService {
         if (leadIds == null || leadIds.isEmpty()) {
             return out;
         }
-        for (Lead l : [
+        // a lista antes do laço: com WITH USER_MODE, o for direto sobre a consulta perde o bind (tmpVar1)
+        Set<Id> ids = leadIds;
+        List<Lead> leads = [
             SELECT Id, Name, Status, IsConverted, Rating, Score_do_Lead__c, Faixa_do_Score__c,
                    Motivos_do_Score__c, Score_Calculado_em__c, Pediu_Demonstracao__c, Participou_de_Webinar__c
             FROM Lead
-            WHERE Id IN :leadIds
+            WHERE Id IN :ids
             WITH USER_MODE
-        ]) {
+        ];
+        for (Lead l : leads) {
             out.put(l.Id, montar(l));
         }
         return out;

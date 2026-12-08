@@ -1,0 +1,58 @@
+<template>
+    <lightning-card title={titulo} icon-name="standard:lead">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={carregando}>
+                <lightning-spinner alternative-text="Carregando o score" size="small"></lightning-spinner>
+            </template>
+
+            <template lwc:if={erro}>
+                <p class="erro slds-text-color_error">{erro}</p>
+            </template>
+
+            <template lwc:if={semLead}>
+                <p class="sem-lead slds-text-color_weak">{mensagemSemLead}</p>
+            </template>
+
+            <template lwc:if={semScore}>
+                <p class="sem-score slds-text-color_weak">Este lead ainda não tem score.</p>
+                <p class="passo slds-m-top_small"><strong>Próximo passo:</strong> {insight.proximoPasso}</p>
+            </template>
+
+            <template lwc:if={temScore}>
+                <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_small">
+                    <div class="slds-col slds-grow-none slds-m-right_medium">
+                        <p class="slds-text-title">Chance em 90 dias</p>
+                        <p class="score slds-text-heading_large">{insight.score}%</p>
+                    </div>
+                    <div class="slds-col">
+                        <span class={classeFaixa}><span class="faixa">{insight.faixa}</span></span>
+                        <p class="prioridade slds-m-top_xx-small slds-text-body_small">Prioridade: {prioridade}</p>
+                    </div>
+                </div>
+
+                <template lwc:if={temFatores}>
+                    <p class="slds-text-title slds-m-bottom_xx-small">O que mais pesou</p>
+                    <ul class="fatores slds-m-bottom_small">
+                        <template for:each={fatores} for:item="f">
+                            <li key={f.chave} class="fator slds-m-bottom_xx-small">
+                                <lightning-icon icon-name={f.icone} variant={f.variante} size="xx-small"
+                                    alternative-text={f.sentido} class="slds-m-right_x-small"></lightning-icon>
+                                {f.texto}
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <div class="slds-box slds-box_xx-small slds-theme_shade">
+                    <p class="passo"><strong>Próximo passo:</strong> {insight.proximoPasso}</p>
+                </div>
+
+                <template lwc:if={calculadoEm}>
+                    <p class="calculado slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                        Score calculado em {calculadoEm}. Ordena leads; não é promessa de conversão.
+                    </p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

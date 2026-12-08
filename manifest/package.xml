@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Peças do projeto 21. Os campos do score vêm dos projetos 02 e 14 e precisam estar na org antes. -->
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Corte_de_Score__mdt</members>
+        <members>Lead</members>
+        <members>Opportunity</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Corte_de_Score__mdt.Morno_a_partir_de__c</members>
+        <members>Corte_de_Score__mdt.Quente_a_partir_de__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Corte_de_Score.Modelo_Projeto_14</members>
+        <name>CustomMetadata</name>
+    </types>
+    <types>
+        <members>LeadInsightsController</members>
+        <members>LeadInsightsControllerTest</members>
+        <members>LeadInsightsTestData</members>
+        <members>LeadScoreService</members>
+        <members>LeadScoreServiceTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>LeadTrigger</members>
+        <name>ApexTrigger</name>
+    </types>
+    <types>
+        <members>leadInsights</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
+        <members>NovaTech_Lead_Insights</members>
+        <members>NovaTech_Opportunity_Insights</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>NovaTech_Lead_Insights</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>68.0</version>
+</Package>

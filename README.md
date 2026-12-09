@@ -48,7 +48,19 @@ As decisões, com os cortes medidos antes do código, estão em [`docs/decisoes.
 
 ## O que os dados mostraram
 
-**Nenhum lead da org tem "Pediu demonstração" ou "Participou de webinar" marcado:** 0 de 6.347. Nos dados do modelo, 64 dos 697 leads em aberto pediram demo e 82 participaram de webinar. O arquivo de carga da [migração](https://github.com/amaral-code/crm-data-migration) (projeto 03) saiu com as duas colunas vazias. O efeito aqui: o passo "Agendar a demonstração em até 24 h" está pronto e testado, mas não aparece para nenhum lead até a migração ser corrigida. Lead com "+ pediu demo" nos motivos recebe hoje "Ligar até amanhã".
+**Demo e webinar chegaram vazios na org, e a correção destravou o passo de demonstração.** Na primeira medição, 0 de 6.347 leads tinham "Pediu demonstração" ou "Participou de webinar" marcados: o arquivo de carga da [migração](https://github.com/amaral-code/crm-data-migration) (projeto 03) saiu com as duas colunas vazias. Depois da correção lá, a org tem 600 leads com demo e 795 com webinar, e entre os 697 em aberto com score, 64 e 82, os mesmos números dos dados do modelo.
+
+Próximo passo que o componente mostra hoje, nos 697 leads:
+
+| Próximo passo | Leads |
+| --- | ---: |
+| Agendar a demonstração em até 24 h | 46 |
+| Ligar até amanhã | 43 |
+| Enviar o material do webinar e propor uma conversa | 37 |
+| E-mail com case do setor e ligação em 3 dias | 176 |
+| Manter na nutrição por e-mail | 395 |
+
+Antes da correção, os 46 da primeira linha recebiam "Ligar até amanhã", mesmo com "+ pediu demo" entre os motivos.
 
 ## Como rodar
 
@@ -106,7 +118,7 @@ Project 14 wrote score, band and reasons into 697 open leads, but as loose field
 
 The model's band is decided on the probability; the trigger only sees the rounded score. Rounding the cutoffs up (32/17) matches 689 of 697 leads; rounding to nearest, 678. The 8 mismatches sit on the boundary, so the component shows the model's band when present.
 
-**What the data showed:** 0 of 6,347 leads in the org have "requested demo" or "attended webinar" set, while the model data has 64 and 82 among the 697 open leads. The [migration](https://github.com/amaral-code/crm-data-migration) (project 03) load file left both columns empty. The "book the demo within 24 h" step is built and tested but shows for no lead until that is fixed.
+**What the data showed:** demo and webinar flags first arrived empty in the org (0 of 6,347 leads); the [migration](https://github.com/amaral-code/crm-data-migration) (project 03) load file had both columns blank. After the fix there, 64 of the 697 scored open leads have a demo request, and 46 hot leads now get "book the demo within 24 h" instead of "call by tomorrow".
 
 ## Tech
 

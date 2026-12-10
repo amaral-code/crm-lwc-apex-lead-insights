@@ -62,6 +62,39 @@ Próximo passo que o componente mostra hoje, nos 697 leads:
 
 Antes da correção, os 46 da primeira linha recebiam "Ligar até amanhã", mesmo com "+ pediu demo" entre os motivos.
 
+## Custo e falhas provocadas
+
+Medido na org com [`custo_e_falhas.apex`](scripts/apex/custo_e_falhas.apex). O script cria os leads dentro de um savepoint e desfaz tudo no fim; sobraram 0 ([`medicoes/custo.json`](medicoes/custo.json)).
+
+| Lote | CPU do insert | CPU do update | Consultas nos insights |
+| ---: | ---: | ---: | ---: |
+| 1 lead | 40 ms | 10 ms | 1 |
+| 50 leads | 139 ms | 87 ms | 1 |
+| 200 leads | 444 ms | 238 ms | 1 |
+
+- **O trigger não é o custo.** A lógica dele, medida sozinha, gasta **3 ms em 200 leads** e 129 ms em 10.000, sem nenhuma consulta. O resto do insert vem de outra automação da org no Lead. 444 ms são 4% do limite de 10 s de CPU de uma transação.
+- **Abrir o componente** gasta **2 ms de CPU** na mediana e 3 ms no p95, em 20 chamadas num lead real.
+
+| Falha provocada | O que aconteceu |
+| --- | --- |
+| score 150 ou -5 | recusado pela regra do projeto 02 ("O score do lead vai de 0 a 100."); nenhuma prioridade gravada |
+| lead sem score | salvo, sem prioridade |
+| score 32, na fronteira | Hot |
+| oportunidade sem lead de origem | o componente recebe nulo e diz isso, sem inventar score |
+| usuário sem o conjunto de permissões | "Sem acesso ao score do lead" (teste Apex) |
+| leads parecidos num lote | barrados pela regra de duplicidade da org; o script precisou de `allowSave` |
+
+## Limites
+
+- **A prioridade segue o score inteiro.** 8 dos 697 leads, todos na fronteira, ficam numa prioridade diferente da faixa do modelo. O componente mostra a faixa oficial.
+- **O próximo passo é uma regra fixa, não um modelo.** Ele não aprende com o que funcionou.
+- **O score é o da última carga do projeto 14.** O componente mostra a data do cálculo, mas não avisa quando o score fica velho.
+- **A falta de 1 dos 7 campos no conjunto de permissões derruba a consulta inteira:** é o preço do `WITH USER_MODE`.
+- **A linha sem cobertura** é o erro de Custom Metadata ausente. Ela não dá para provocar em teste sem apagar o registro da org.
+- **Org Developer Edition, com dados sintéticos.** O custo de CPU numa org de produção, com mais automação no Lead, vai ser outro.
+
+O que fazer quando algo dá errado está no [runbook](docs/runbook.md).
+
 ## Como rodar
 
 Pré-requisitos: Salesforce CLI, Node 22 e uma org com os campos dos projetos 02 e 14.
@@ -119,6 +152,24 @@ Project 14 wrote score, band and reasons into 697 open leads, but as loose field
 The model's band is decided on the probability; the trigger only sees the rounded score. Rounding the cutoffs up (32/17) matches 689 of 697 leads; rounding to nearest, 678. The 8 mismatches sit on the boundary, so the component shows the model's band when present.
 
 **What the data showed:** demo and webinar flags first arrived empty in the org (0 of 6,347 leads); the [migration](https://github.com/amaral-code/crm-data-migration) (project 03) load file had both columns blank. After the fix there, 64 of the 697 scored open leads have a demo request, and 46 hot leads now get "book the demo within 24 h" instead of "call by tomorrow".
+
+## Cost and provoked failures
+
+Measured in the org inside a savepoint that is rolled back; 0 test leads were left behind.
+
+- **Insert cost.** Inserting 200 leads used 444 ms of CPU, but the trigger logic alone used **3 ms**, and 129 ms for 10,000 leads in memory. The rest is other Lead automation in the org.
+- **Opening the component** uses **2 ms** of CPU at the median and 3 ms at p95.
+- **Out-of-range scores** (150 and -5) are rejected by project 02's validation rule before any priority is written.
+- **An opportunity with no originating lead** returns null instead of an invented score.
+
+## Limits
+
+- **8 of 697 leads** on the boundary get a priority that differs from the model's band.
+- **The next step is a fixed rule,** not a model.
+- **There is no warning** when the score gets old.
+- **Missing permission on 1 of the 7 fields** fails the whole query.
+- **The only uncovered line** is the missing-Custom-Metadata error.
+- **Measured on a Developer Edition org.** See the [runbook](docs/runbook.md).
 
 ## Tech
 

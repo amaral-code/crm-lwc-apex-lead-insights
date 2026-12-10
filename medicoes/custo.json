@@ -1,0 +1,112 @@
+{
+  "leads_de_teste_que_sobraram": 0,
+  "falhas": [
+    {
+      "erro": "O score do lead vai de 0 a 100.",
+      "rating": null,
+      "salvo": false,
+      "score": 150,
+      "caso": "Acima"
+    },
+    {
+      "erro": "O score do lead vai de 0 a 100.",
+      "rating": null,
+      "salvo": false,
+      "score": -5,
+      "caso": "Negativo"
+    },
+    {
+      "erro": null,
+      "rating": null,
+      "salvo": true,
+      "score": null,
+      "caso": "Sem score"
+    },
+    {
+      "erro": null,
+      "rating": "Hot",
+      "salvo": true,
+      "score": 32,
+      "caso": "Fronteira"
+    },
+    {
+      "retorno": "nulo",
+      "caso": "Oportunidade sem lead de origem"
+    }
+  ],
+  "componente_cpu_ms": [
+    3,
+    3,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2
+  ],
+  "so_a_logica_do_trigger": [
+    {
+      "consultas": 0,
+      "cpu_ms": 3,
+      "leads": 200
+    },
+    {
+      "consultas": 0,
+      "cpu_ms": 129,
+      "leads": 10000
+    }
+  ],
+  "lotes": [
+    {
+      "insights_montados": 1,
+      "insights_consultas": 1,
+      "insights_cpu_ms": 4,
+      "update_consultas": 0,
+      "update_cpu_ms": 10,
+      "insert_dml": 2,
+      "insert_consultas": 1,
+      "insert_cpu_ms": 40,
+      "leads": 1
+    },
+    {
+      "insights_montados": 50,
+      "insights_consultas": 1,
+      "insights_cpu_ms": 7,
+      "update_consultas": 0,
+      "update_cpu_ms": 87,
+      "insert_dml": 2,
+      "insert_consultas": 1,
+      "insert_cpu_ms": 139,
+      "leads": 50
+    },
+    {
+      "insights_montados": 200,
+      "insights_consultas": 1,
+      "insights_cpu_ms": 10,
+      "update_consultas": 0,
+      "update_cpu_ms": 238,
+      "insert_dml": 2,
+      "insert_consultas": 1,
+      "insert_cpu_ms": 444,
+      "leads": 200
+    }
+  ],
+  "componente": {
+    "chamadas": 20,
+    "mediana_cpu_ms": 2,
+    "p95_cpu_ms": 3,
+    "max_cpu_ms": 3
+  }
+}
